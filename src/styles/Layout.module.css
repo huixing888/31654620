@@ -1,0 +1,180 @@
+.container {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+}
+
+.sidebar {
+    width: 280px;
+    background: var(--paper-color);
+    border-right: var(--border-width) solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    transition: transform 0.3s ease;
+    z-index: 100;
+}
+
+.brand {
+    margin-bottom: 3rem;
+    text-align: center;
+    border-bottom: 2px dashed var(--border-color);
+    padding-bottom: 1.5rem;
+}
+
+.brand h1 {
+    font-size: 1.8rem;
+    color: var(--color-primary);
+    line-height: 1.2;
+}
+
+.brand p {
+    font-size: 0.8rem;
+    font-weight: 700;
+    opacity: 0.7;
+}
+
+.nav {
+    flex: 1;
+}
+
+.navSection {
+    margin-bottom: 2rem;
+}
+
+.navSection h3 {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+    opacity: 0.8;
+}
+
+.navSection button {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+    border-radius: var(--radius);
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+}
+
+.navSection button:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.navSection button.active {
+    background: var(--color-primary);
+    color: white;
+    border: 2px solid var(--border-color);
+    box-shadow: 3px 3px 0 var(--border-color);
+}
+
+.addBtn {
+    margin-top: 0.5rem;
+    border: 2px dashed var(--border-color) !important;
+    justify-content: center !important;
+    opacity: 0.7;
+}
+
+.addCatForm {
+    padding: 0.5rem;
+}
+
+.footer {
+    margin-top: auto;
+    font-size: 0.75rem;
+    text-align: center;
+    opacity: 0.5;
+    font-weight: 700;
+}
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-color);
+}
+
+.header {
+    padding: 1.5rem 2rem;
+    border-bottom: var(--border-width) solid var(--border-color);
+    background: var(--paper-color);
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+}
+
+.searchBar {
+    flex: 1;
+    max-width: 500px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: 40px;
+    padding: 0.5rem 1rem;
+    gap: 0.5rem;
+}
+
+.searchBar input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+}
+
+.content {
+    padding: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.mobileToggle {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1001;
+    background: var(--color-primary);
+    color: white;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .mobileToggle {
+        display: flex;
+    }
+
+    .header {
+        padding-top: 4rem;
+    }
+}
